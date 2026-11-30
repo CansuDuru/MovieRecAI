@@ -1,0 +1,27 @@
+# Dependencies / builds
+node_modules/
+dist/
+dist-ssr/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+*.log
+
+# Assistant tooling
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+.cursor/
+.cursorrules
+.github/copilot-instructions.md

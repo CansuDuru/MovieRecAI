@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ../api-python
+    container_name: movierecai_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../api-python:/app
+    env_file:
+      - ../api-python/.env
+    logging:
+      driver: awslogs
+      options:
+        awslogs-region: eu-north-1
+        awslogs-group: movierecai-logs
+        awslogs-stream: backend
+        awslogs-create-group: "true"
+
+  frontend:
+    build:
+      context: ../frontend
+    container_name: movierecai_frontend
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /etc/ssl/movierecai:/etc/ssl/movierecai:ro
+    logging:
+      driver: awslogs
+      options:
+        awslogs-region: eu-north-1
+        awslogs-group: movierecai-logs
+        awslogs-stream: frontend
+        awslogs-create-group: "true"
+    depends_on:
+      - backend
